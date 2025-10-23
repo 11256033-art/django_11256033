@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<title>Who am I</title>
+	<!-- 簡單字型與樣式 -->
+	<style>
+		:root{
+			--bg1: #0f172a;
+			--bg2: #0b2545;
+			--card: #ffffff;
+			--accent: #0ea5a4;
+		}
+		html,body{height:100%;margin:0;font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans CJK TC", "Helvetica Neue", Arial;}
+		body{
+			background: linear-gradient(135deg,var(--bg1),var(--bg2));
+			display:flex;
+			align-items:center;
+			justify-content:center;
+			padding:24px;
+			color:#0b1220;
+		}
+		.card{
+			background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(250,250,250,0.95));
+			border-radius:14px;
+			box-shadow: 0 10px 30px rgba(2,6,23,0.6);
+			max-width:720px;
+			width:100%;
+			padding:36px;
+			text-align:center;
+		}
+		.logo{
+			font-weight:700;
+			color:var(--accent);
+			font-size:18px;
+			letter-spacing:1px;
+			margin-bottom:6px;
+		}
+		h1{
+			margin:6px 0 4px;
+			font-size:28px;
+			color:#07203a;
+		}
+		h2{
+			margin:0 0 18px;
+			font-size:16px;
+			color:#2b4256;
+			font-weight:600;
+		}
+		.info{
+			display:flex;
+			justify-content:center;
+			gap:22px;
+			flex-wrap:wrap;
+			margin-top:18px;
+		}
+		.info .block{
+			background: rgba(6,11,20,0.03);
+			padding:14px 20px;
+			border-radius:10px;
+			min-width:180px;
+			box-shadow: inset 0 -1px 0 rgba(0,0,0,0.02);
+		}
+		.label{font-size:12px;color:#4b6b83;margin-bottom:6px;}
+		.value{font-size:18px;font-weight:700;color:#052235;}
+		.smallnote{margin-top:18px;color:#375b72;font-size:13px;}
+		@media (max-width:420px){
+			.card{padding:22px;}
+			h1{font-size:22px;}
+			.info .block{min-width:140px;}
+		}
+	</style>
+</head>
+<body>
+	<div class="card" role="main" aria-labelledby="who-title">
+		<div class="logo">校園資訊</div>
+		<h1 id="who-title">{{ school }}</h1>
+		<h2>{{ department }}</h2>
+
+		<div class="info">
+			<div class="block" aria-label="學號">
+				<div class="label">學號</div>
+				<div class="value">{{ student_id }}</div>
+			</div>
+			<div class="block" aria-label="姓名">
+				<div class="label">姓名</div>
+				<div class="value">{{ name }}</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>
